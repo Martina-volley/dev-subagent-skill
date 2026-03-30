@@ -25,7 +25,7 @@ Check in this order:
 3. `docs/` folder
 4. Current working directory
 
-Apply same multi-source fetch if needed (local / GitHub / GitLab / Google Drive).
+If any document needs remote fetching, follow the protocol in `/fetch-design-docs`.
 
 ### 2. Branch safety check
 
@@ -97,9 +97,11 @@ For each unchecked task in the confirmed list (shared first, then BE):
 
 **c. Commit immediately after each task:**
 ```bash
-git add -A
+git add <only the files created or modified for this task>
 git commit -m "feat(be): <concise description of what was implemented>"
 ```
+
+> Do NOT use `git add -A` or `git add .` — stage only the specific files for this task to avoid accidentally committing unrelated files.
 
 Commit message rules:
 - Prefix: `feat(be):` for new endpoints, `fix(be):` for corrections, `refactor(be):` for restructure

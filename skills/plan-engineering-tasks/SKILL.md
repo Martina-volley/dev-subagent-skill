@@ -23,7 +23,7 @@ Check for documents in this order:
 3. `docs/` folder in current project
 4. Current working directory
 
-If not found, ask the user for locations using the same multi-source resolution as `/contract-from-design` (local path / GitHub / GitLab / Google Drive).
+If not found, ask the user for locations and follow the fetch protocol in `/fetch-design-docs`.
 
 ### 2. Check contract status
 
@@ -38,11 +38,7 @@ Read `contract.md` and check the Status line:
 
 ### 3. Fetch documents
 
-Apply the same fetch method as `/contract-from-design`:
-- Local: read directly
-- GitHub: `gh api` or raw URL
-- GitLab: `curl` with `$GITLAB_TOKEN`
-- Google Drive: export as text
+Follow the fetch protocol in `/fetch-design-docs` for any remote sources.
 
 ### 4. Extract task sources
 

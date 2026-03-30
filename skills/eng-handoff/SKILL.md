@@ -56,84 +56,14 @@ Based on what's found, determine phase:
 
 ### 3. Report status and prompt
 
-**Phase 0:**
-```
-⚠️  Missing required documents.
+For each phase, report what was found (with paths), state the phase, and suggest the next command. If the user says "yes" or "go", invoke the suggested skill.
 
-To start, I need at least:
-  ✗ design.md      — not found
-  ✗ feature-brief.md — not found (optional but recommended)
-
-Please provide document locations:
-  - Local folder path
-  - GitHub / GitLab URL
-  - Google Drive link
-
-Then run /contract-from-design
-```
-
-**Phase 1:**
-```
-📄 Documents found:
-  ✅ design.md       → <path>
-  ✅ feature-brief.md → <path>  (or ⚠️ not found — will proceed without)
-  ✅ design-spec.md  → <path>   (or ⚠️ not found — will proceed without)
-  ✗  contract.md     — not yet generated
-
-▶️  Next step: Generate contract.md
-
-Run /contract-from-design
-— or — say "yes" to run it now.
-```
-
-**Phase 2a:**
-```
-📄 contract.md found — Status: DRAFT
-
-⏸️  Engineer review required before proceeding.
-
-Please:
-  1. Open contract.md at <path>
-  2. Review and edit endpoints + schemas
-  3. Remove the "DRAFT" status line when confirmed
-  4. Come back and run /eng-handoff (or /plan-engineering-tasks)
-```
-
-**Phase 2b:**
-```
-📄 contract.md — confirmed ✅
-✗  tasks.md — not yet generated
-
-▶️  Next step: Generate task breakdown
-
-Run /plan-engineering-tasks
-— or — say "yes" to run it now.
-```
-
-**Phase 3:**
-```
-📄 tasks.md found
-  shared : <n> unchecked / <total>
-  BE     : <n> unchecked / <total>
-  FE     : <n> total (not your lane)
-  QA     : <n> total (not your lane)
-
-▶️  Next step: Implement BE tasks
-
-Run /apply-backend-from-contract
-— or — say "yes" to run it now.
-```
-
-**Phase 4:**
-```
-✅ All BE tasks complete!
-
-Commits pushed to branch: <branch>
-
-▶️  Next step: Verify implementation
-
-Run /openspec-verify-change (or /opsx-gh-verify / /opsx-gl-verify)
-```
+- **Phase 0**: List missing required documents. Ask user to provide locations. Suggest `/contract-from-design`.
+- **Phase 1**: List found documents with paths (note if feature-brief/design-spec missing but proceeding). State contract.md not yet generated. Suggest `/contract-from-design`.
+- **Phase 2a**: State contract.md is DRAFT. List the 3 review steps (open → edit → remove DRAFT line). Tell user to return and run `/plan-engineering-tasks` when done.
+- **Phase 2b**: State contract.md confirmed. State tasks.md not yet generated. Suggest `/plan-engineering-tasks`.
+- **Phase 3**: Show task counts per lane (shared/BE unchecked, FE/QA total). Suggest `/apply-backend-from-contract`.
+- **Phase 4**: State all BE tasks complete and branch name. Suggest `/openspec-verify-change` (or `/opsx-gh-verify` / `/opsx-gl-verify`).
 
 ### 4. Auto-run if confirmed
 

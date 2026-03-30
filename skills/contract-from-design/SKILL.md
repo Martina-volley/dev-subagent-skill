@@ -16,53 +16,9 @@ Three documents required:
 
 ## Steps
 
-### 1. Resolve document sources
+### 1. Resolve and fetch document sources
 
-If no arguments provided, ask the user:
-
-> "Where are your design documents? I need three files:
-> 1. feature-brief.md
-> 2. design-spec.md
-> 3. design.md
->
-> For each, you can provide:
-> - **Local path**: e.g. `C:/Users/Martina/project/docs/feature-brief.md` or `./docs/feature-brief.md`
-> - **GitHub**: e.g. `https://github.com/org/repo/blob/main/docs/feature-brief.md`
-> - **GitLab**: e.g. `http://192.168.3.65:1080/Martina/repo/-/blob/main/docs/feature-brief.md`
-> - **Google Drive**: shared doc link (must be set to 'Anyone with link can view')
->
-> You can also provide a **single folder path** if all three files are in the same directory."
-
-If a single folder is provided, auto-resolve paths as `<folder>/feature-brief.md`, `<folder>/design-spec.md`, `<folder>/design.md`.
-
-### 2. Fetch each document
-
-For each document, apply the appropriate fetch method:
-
-**Local path:**
-- Read the file directly using the Read tool
-
-**GitHub URL** (`github.com` in URL):
-- Convert blob URL to raw: replace `/blob/` with `/raw/`
-- Use Bash: `gh api repos/<owner>/<repo>/contents/<path> --jq '.content' | base64 -d`
-- Or fetch raw URL directly
-
-**GitLab URL** (`gitlab` or private IP in URL):
-- Extract project path and file path from URL
-- Use Bash:
-  ```bash
-  curl -s "http://<host>/api/v4/projects/<url-encoded-path>/repository/files/<url-encoded-filepath>/raw?ref=<branch>" \
-    -H "PRIVATE-TOKEN: $GITLAB_TOKEN"
-  ```
-- If `$GITLAB_TOKEN` is not set, ask: "Please set your GitLab token: `$env:GITLAB_TOKEN = 'glpat-xxx'`"
-
-**Google Drive link** (`docs.google.com` in URL):
-- Extract doc ID from URL
-- Fetch as plain text:
-  ```bash
-  curl -L "https://docs.google.com/document/d/<doc-id>/export?format=txt"
-  ```
-- Note: link must be set to public/anyone-with-link
+Follow the fetch protocol in `/fetch-design-docs` to resolve and retrieve all three documents (local path / GitHub / GitLab / Google Drive).
 
 If any document cannot be fetched, stop and explain what's missing.
 
